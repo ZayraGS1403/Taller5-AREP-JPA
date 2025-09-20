@@ -1,0 +1,56 @@
+Salidas de comandos AWS CLI - Creación de instancia EC2 y configuración de seguridad
+=============================================================================
+
+1. Crear grupo de seguridad:
+----------------------------
+C:\Users\User>aws ec2 create-security-group --group-name my-sg-cli --description "My security group" --vpc-id vpc-051994471aab2a5e3
+{
+    "GroupId": "sg-0f9386a28384e8b6a",
+    "SecurityGroupArn": "arn:aws:ec2:us-east-1:471112933967:security-group/sg-0f9386a28384e8b6a"
+}
+
+2. Autorizar puerto RDP (3389) para acceso remoto:
+--------------------------------------------------
+C:\Users\User>aws ec2 authorize-security-group-ingress --group-id sg-0f9386a28384e8b6a --protocol tcp --port 3389 --cidr 0.0.0.0/0
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0cf3c55e08081351c",
+            "GroupId": "sg-0f9386a28384e8b6a",
+            "GroupOwnerId": "471112933967",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 3389,
+            "ToPort": 3389,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:471112933967:security-group-rule/sgr-0cf3c55e08081351c"
+        }
+    ]
+}
+
+3. Autorizar puerto SSH (22) para acceso seguro:
+------------------------------------------------
+C:\Users\User>aws ec2 authorize-security-group-ingress --group-id sg-0f9386a28384e8b6a --protocol tcp --port 22 --cidr 0.0.0.0/0
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-05f2d10fe760256fa",
+            "GroupId": "sg-0f9386a28384e8b6a",
+            "GroupOwnerId": "471112933967",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:471112933967:security-group-rule/sgr-05f2d10fe760256fa"
+        }
+    ]
+}
+
+Notas:
+- Estos comandos configuran un grupo de seguridad para una instancia EC2
+- Se habilita el acceso RDP (puerto 3389) para escritorio remoto en Windows
+- Se habilita el acceso SSH (puerto 22) para conexión segura
+- El CIDR 0.0.0.0/0 permite acceso desde cualquier IP (no recomendado en producción)
